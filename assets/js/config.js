@@ -2,9 +2,9 @@ window.BETTER_CONNECT_CONFIG = {
   brandName: 'Better Connect',
   websiteUrl: 'https://betterconnect.com',
   websiteLabel: 'betterconnect.com',
-  // Replace with your official Better Connect Instagram URL & handle when ready
-  instagramUrl: 'https://instagram.com/',
-  instagramLabel: 'Instagram',
+  // Official Better Connect Instagram profile
+  instagramUrl: 'https://www.instagram.com/better__connect/',
+  instagramLabel: '@better__connect',
   clues: {
     1: { image: 'clue-1.png', alt: 'Better Connect Treasure Hunt — Clue 1' },
     2: { image: 'clue-2.png', alt: 'Better Connect Treasure Hunt — Clue 2' },

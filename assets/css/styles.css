@@ -270,6 +270,11 @@ html.js-anim .brand-footer {
   transform: translate3d(0, 12px, 0);
 }
 
+html.js-anim .powered-by {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+}
+
 html.js-anim.page-revealed .brand-mark-top {
   opacity: 1;
   transform: translate3d(0, 0, 0);
@@ -292,6 +297,14 @@ html.js-anim.page-revealed .brand-footer {
   transition:
     opacity 480ms var(--ease-out-expo) 200ms,
     transform 540ms var(--ease-out-expo) 200ms;
+}
+
+html.js-anim.page-revealed .powered-by {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 460ms var(--ease-out-expo) 260ms,
+    transform 500ms var(--ease-out-expo) 260ms;
 }
 
 /* Centered Rounded Clue Photo Card */
@@ -479,6 +492,20 @@ html.js-anim.page-revealed .brand-footer {
   height: 17px;
   color: var(--accent);
   flex-shrink: 0;
+}
+
+.powered-by {
+  margin: 18px 0 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(20, 20, 20, 0.45);
+  text-align: center;
+}
+
+.powered-by strong {
+  font-weight: 600;
+  color: rgba(20, 20, 20, 0.62);
 }
 
 /* ==========================================================================
@@ -700,7 +727,8 @@ html.js-anim.page-revealed .brand-footer {
 
   html.js-anim .brand-mark-top,
   html.js-anim .clue-card-wrap,
-  html.js-anim .brand-footer {
+  html.js-anim .brand-footer,
+  html.js-anim .powered-by {
     opacity: 1;
     transform: none;
     transition: none;
