@@ -255,6 +255,30 @@ html.js-anim .welcome-curtain.is-splitting {
   width: 100%;
 }
 
+.clue-content[hidden] {
+  display: none;
+}
+
+.clue-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.clue-content.is-unlocking {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.95);
+}
+
+.clue-content.is-unlocked {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 520ms var(--ease-out-expo),
+    transform 580ms var(--ease-out-expo);
+}
+
 html.js-anim .brand-mark-top {
   opacity: 0;
   transform: translate3d(0, 10px, 0);
@@ -263,6 +287,11 @@ html.js-anim .brand-mark-top {
 html.js-anim .clue-card-wrap {
   opacity: 0;
   transform: translate3d(0, 20px, 0) scale(0.93);
+}
+
+html.js-anim .key-card {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
 }
 
 html.js-anim .brand-footer {
@@ -289,6 +318,14 @@ html.js-anim.page-revealed .clue-card-wrap {
   transition:
     opacity 540ms var(--ease-out-expo) 100ms,
     transform 620ms var(--ease-out-expo) 100ms;
+}
+
+html.js-anim.page-revealed .key-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 500ms var(--ease-out-expo) 160ms,
+    transform 560ms var(--ease-out-expo) 160ms;
 }
 
 html.js-anim.page-revealed .brand-footer {
@@ -716,6 +753,385 @@ html.js-anim.page-revealed .powered-by {
 }
 
 /* ==========================================================================
+   Copyable Access Key Card, Final Clue Celebration & Passkey Gate Modal
+   ========================================================================== */
+
+.key-card {
+  width: 100%;
+  max-width: min(86vw, 400px);
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 20px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 12px 30px -16px rgba(20, 20, 20, 0.12);
+}
+
+.key-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.key-card-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.key-card-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.key-code {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background-color: #F6F5F2;
+  border: 1px dashed rgba(20, 20, 20, 0.16);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(0.875rem, 3.6vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-primary);
+  text-align: center;
+  word-break: break-all;
+  user-select: all;
+}
+
+.key-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--ink-primary);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 180ms ease,
+    transform 160ms var(--ease-out-expo);
+}
+
+.key-copy-btn:hover {
+  background-color: var(--accent);
+}
+
+.key-copy-btn:active {
+  transform: scale(0.98);
+}
+
+.key-copy-btn.is-copied {
+  background-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.key-copy-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.key-copy-btn:focus-visible,
+.passkey-input:focus-visible,
+.passkey-paste-btn:focus-visible,
+.passkey-submit:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Final Clue Celebration */
+
+.final-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  border: 1px solid rgba(254, 94, 1, 0.22);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.final-badge svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.final-card {
+  width: 100%;
+  max-width: min(86vw, 400px);
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background-color: var(--surface);
+  border: 1px solid rgba(254, 94, 1, 0.24);
+  box-shadow: 0 12px 30px -16px rgba(254, 94, 1, 0.16);
+  text-align: center;
+}
+
+.final-card-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+.final-card-copy {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 250;
+  pointer-events: none;
+}
+
+/* Passkey Gate Modal */
+
+.passkey-modal[hidden] {
+  display: none;
+}
+
+.passkey-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.passkey-scrim {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(14, 14, 14, 0.68);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.passkey-modal.is-open .passkey-scrim {
+  opacity: 1;
+}
+
+.passkey-modal.is-closing .passkey-scrim {
+  opacity: 0;
+}
+
+.passkey-dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: min(92vw, 390px);
+  padding: 28px 22px 24px;
+  border-radius: 24px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.36);
+  text-align: center;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.94);
+  will-change: transform, opacity;
+  transition:
+    opacity 280ms ease,
+    transform 360ms var(--ease-apple);
+}
+
+.passkey-modal.is-open .passkey-dialog {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.passkey-modal.is-closing .passkey-dialog {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.95);
+  transition:
+    opacity 200ms ease,
+    transform 240ms var(--ease-apple);
+}
+
+@keyframes passkey-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-8px, 0, 0); }
+  40% { transform: translate3d(8px, 0, 0); }
+  60% { transform: translate3d(-5px, 0, 0); }
+  80% { transform: translate3d(5px, 0, 0); }
+}
+
+.passkey-dialog.is-shaking {
+  animation: passkey-shake 360ms ease;
+}
+
+.passkey-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.passkey-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.passkey-title {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.passkey-desc {
+  margin: 0 0 18px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.passkey-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.passkey-input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.passkey-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background-color: #F6F5F2;
+  color: var(--ink-primary);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.passkey-input::placeholder {
+  color: rgba(20, 20, 20, 0.36);
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.passkey-input:focus {
+  border-color: var(--accent);
+  background-color: var(--surface);
+}
+
+.passkey-paste-btn {
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.passkey-paste-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.passkey-error {
+  min-height: 20px;
+  margin: 8px 0 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #C92A2A;
+  text-align: center;
+}
+
+.passkey-submit {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 14px;
+  background-color: var(--ink-primary);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 180ms ease,
+    transform 160ms var(--ease-out-expo);
+}
+
+.passkey-submit:hover {
+  background-color: var(--accent);
+}
+
+.passkey-submit:active {
+  transform: scale(0.985);
+}
+
+/* ==========================================================================
    Reduced Motion Support
    ========================================================================== */
 
@@ -727,11 +1143,34 @@ html.js-anim.page-revealed .powered-by {
 
   html.js-anim .brand-mark-top,
   html.js-anim .clue-card-wrap,
+  html.js-anim .key-card,
   html.js-anim .brand-footer,
   html.js-anim .powered-by {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .clue-content.is-unlocking,
+  .clue-content.is-unlocked {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .passkey-scrim,
+  .passkey-dialog {
+    transition: opacity 140ms ease;
+    transform: none;
+  }
+
+  .passkey-modal.is-open .passkey-dialog,
+  .passkey-modal.is-closing .passkey-dialog {
+    transform: none;
+  }
+
+  .passkey-dialog.is-shaking {
+    animation: none;
   }
 
   .lightbox-scrim {
