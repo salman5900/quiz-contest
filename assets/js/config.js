@@ -1,7 +1,7 @@
 window.BETTER_CONNECT_CONFIG = {
   "brandName": "Better Connect",
-  "websiteUrl": "https://betterconnect.com",
-  "websiteLabel": "betterconnect.com",
+  "websiteUrl": "https://thebetterconnect.com",
+  "websiteLabel": "thebetterconnect.com",
   "instagramUrl": "https://www.instagram.com/better__connect/",
   "instagramLabel": "@better__connect",
   "clues": {

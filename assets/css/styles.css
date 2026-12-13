@@ -474,14 +474,14 @@ html.js-anim.page-revealed .powered-by {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
   min-height: 40px;
-  padding: 8px 13px;
+  padding: 8px clamp(10px, 2.8vw, 13px);
   border-radius: var(--radius-pill);
   background-color: var(--surface);
   border: 1px solid var(--border-hairline);
   color: var(--ink-primary);
-  font-size: 0.8125rem;
+  font-size: clamp(0.72rem, 3.2vw, 0.8125rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -492,13 +492,6 @@ html.js-anim.page-revealed .powered-by {
     transform 180ms var(--ease-out-expo),
     border-color 180ms ease,
     box-shadow 180ms ease;
-}
-
-@media (max-width: 350px) {
-  .brand-link {
-    padding: 7px 10px;
-    font-size: 0.75rem;
-  }
 }
 
 .brand-link:hover {
@@ -512,8 +505,8 @@ html.js-anim.page-revealed .powered-by {
 }
 
 .brand-link svg {
-  width: 17px;
-  height: 17px;
+  width: 15px;
+  height: 15px;
   color: var(--accent);
   flex-shrink: 0;
 }

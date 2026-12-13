@@ -85,24 +85,21 @@
     .link {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       min-height: 40px;
-      padding: 8px 13px;
+      padding: 8px clamp(10px, 2.8vw, 13px);
       border-radius: 999px;
       background: #FFFFFF;
       border: 1px solid rgba(20, 20, 20, 0.09);
       color: #141414;
-      font-size: 0.8125rem;
+      font-size: clamp(0.72rem, 3.2vw, 0.8125rem);
       font-weight: 600;
       white-space: nowrap;
       text-decoration: none;
       box-shadow: 0 2px 8px rgba(20, 20, 20, 0.04);
     }
-    @media (max-width: 350px) {
-      .link { padding: 7px 10px; font-size: 0.75rem; }
-    }
     .link:hover { border-color: #FE5E01; }
-    .link svg { width: 17px; height: 17px; color: #FE5E01; flex-shrink: 0; }
+    .link svg { width: 15px; height: 15px; color: #FE5E01; flex-shrink: 0; }
     .powered-by {
       margin: 18px 0 0;
       font-size: 0.75rem;
@@ -124,13 +121,13 @@
     <p>Scan an official Better Connect QR code on-site to unlock a clue.</p>
   </main>
   <footer class="links" aria-label="Better Connect links">
-    <a class="link" href="https://betterconnect.com" target="_blank" rel="noopener noreferrer">
+    <a class="link" href="https://thebetterconnect.com" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="10"></circle>
         <path d="M2 12h20"></path>
         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
       </svg>
-      <span>betterconnect.com</span>
+      <span>thebetterconnect.com</span>
     </a>
     <a class="link" href="https://www.instagram.com/better__connect/" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
