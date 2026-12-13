@@ -7,194 +7,6 @@
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ========================================================================
-     Key Normalization, Pure-JS SHA-256 (FIPS 180-4) & Payload Decryption
-     ======================================================================== */
-
-  var SHA256_K = [
-    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-  ];
-
-  function normalizeKey(raw) {
-    return String(raw || '').replace(/[\s\-_]+/g, '').toUpperCase();
-  }
-
-  function utf8Encode(str) {
-    var out = [];
-    for (var i = 0; i < str.length; i++) {
-      var code = str.charCodeAt(i);
-      if (code < 0x80) {
-        out.push(code);
-      } else if (code < 0x800) {
-        out.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f));
-      } else if (code >= 0xd800 && code <= 0xdbff && i + 1 < str.length) {
-        var next = str.charCodeAt(i + 1);
-        if (next >= 0xdc00 && next <= 0xdfff) {
-          code = 0x10000 + ((code - 0xd800) << 10) + (next - 0xdc00);
-          i++;
-          out.push(
-            0xf0 | (code >> 18),
-            0x80 | ((code >> 12) & 0x3f),
-            0x80 | ((code >> 6) & 0x3f),
-            0x80 | (code & 0x3f)
-          );
-        } else {
-          out.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
-        }
-      } else {
-        out.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f));
-      }
-    }
-    return new Uint8Array(out);
-  }
-
-  function utf8Decode(bytes) {
-    if (typeof TextDecoder !== 'undefined') {
-      return new TextDecoder('utf-8').decode(bytes);
-    }
-    var bin = '';
-    for (var i = 0; i < bytes.length; i++) {
-      bin += '%' + ('0' + bytes[i].toString(16)).slice(-2);
-    }
-    return decodeURIComponent(bin);
-  }
-
-  function rotr(x, n) {
-    return (x >>> n) | (x << (32 - n));
-  }
-
-  function sha256Bytes(input) {
-    var msg = utf8Encode(String(input));
-    var bitLenHi = Math.floor((msg.length * 8) / 0x100000000);
-    var bitLenLo = (msg.length * 8) >>> 0;
-
-    var paddedLen = Math.ceil((msg.length + 9) / 64) * 64;
-    var padded = new Uint8Array(paddedLen);
-    padded.set(msg, 0);
-    padded[msg.length] = 0x80;
-
-    var view = new DataView(padded.buffer);
-    view.setUint32(paddedLen - 8, bitLenHi, false);
-    view.setUint32(paddedLen - 4, bitLenLo, false);
-
-    var h0 = 0x6a09e667;
-    var h1 = 0xbb67ae85;
-    var h2 = 0x3c6ef372;
-    var h3 = 0xa54ff53a;
-    var h4 = 0x510e527f;
-    var h5 = 0x9b05688c;
-    var h6 = 0x1f83d9ab;
-    var h7 = 0x5be0cd19;
-
-    var w = new Uint32Array(64);
-
-    for (var offset = 0; offset < paddedLen; offset += 64) {
-      var i;
-      for (i = 0; i < 16; i++) {
-        w[i] = view.getUint32(offset + i * 4, false);
-      }
-      for (i = 16; i < 64; i++) {
-        var s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
-        var s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
-        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
-      }
-
-      var a = h0;
-      var b = h1;
-      var c = h2;
-      var d = h3;
-      var e = h4;
-      var f = h5;
-      var g = h6;
-      var h = h7;
-
-      for (i = 0; i < 64; i++) {
-        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-        var ch = (e & f) ^ (~e & g);
-        var temp1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
-        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-        var maj = (a & b) ^ (a & c) ^ (b & c);
-        var temp2 = (S0 + maj) >>> 0;
-
-        h = g;
-        g = f;
-        f = e;
-        e = (d + temp1) >>> 0;
-        d = c;
-        c = b;
-        b = a;
-        a = (temp1 + temp2) >>> 0;
-      }
-
-      h0 = (h0 + a) >>> 0;
-      h1 = (h1 + b) >>> 0;
-      h2 = (h2 + c) >>> 0;
-      h3 = (h3 + d) >>> 0;
-      h4 = (h4 + e) >>> 0;
-      h5 = (h5 + f) >>> 0;
-      h6 = (h6 + g) >>> 0;
-      h7 = (h7 + h) >>> 0;
-    }
-
-    var digest = new Uint8Array(32);
-    var dv = new DataView(digest.buffer);
-    dv.setUint32(0, h0, false);
-    dv.setUint32(4, h1, false);
-    dv.setUint32(8, h2, false);
-    dv.setUint32(12, h3, false);
-    dv.setUint32(16, h4, false);
-    dv.setUint32(20, h5, false);
-    dv.setUint32(24, h6, false);
-    dv.setUint32(28, h7, false);
-    return digest;
-  }
-
-  function sha256Hex(input) {
-    var bytes = sha256Bytes(input);
-    var hex = '';
-    for (var i = 0; i < bytes.length; i++) {
-      hex += ('0' + bytes[i].toString(16)).slice(-2);
-    }
-    return hex;
-  }
-
-  function base64ToBytes(b64) {
-    if (typeof atob === 'function') {
-      var bin = atob(b64);
-      var arr = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) {
-        arr[i] = bin.charCodeAt(i);
-      }
-      return arr;
-    }
-    return new Uint8Array(Buffer.from(b64, 'base64'));
-  }
-
-  function decryptPayload(b64Payload, normKey) {
-    var cipher = base64ToBytes(b64Payload);
-    var plain = new Uint8Array(cipher.length);
-    var offset = 0;
-    var block = 0;
-
-    while (offset < cipher.length) {
-      var stream = sha256Bytes(normKey + ':block:' + block);
-      for (var i = 0; i < stream.length && offset < cipher.length; i++) {
-        plain[offset] = cipher[offset] ^ stream[i];
-        offset++;
-      }
-      block++;
-    }
-
-    return JSON.parse(utf8Decode(plain));
-  }
-
-  /* ========================================================================
      Copy-to-Clipboard Controller
      ======================================================================== */
 
@@ -233,6 +45,7 @@
     if (!codeEl || !copyBtn || !nextKey) return;
 
     codeEl.textContent = nextKey;
+    copyBtn.disabled = false;
 
     if (copyBtn.dataset.bound === 'true') {
       copyBtn.dataset.copyValue = nextKey;
@@ -260,7 +73,7 @@
     }
 
     copyBtn.addEventListener('click', function () {
-      var val = copyBtn.dataset.copyValue || codeEl.textContent || '';
+      var val = copyBtn.dataset.copyValue || '';
       if (!val) return;
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
         navigator.clipboard.writeText(val).then(showCopiedFeedback, function () {
@@ -272,6 +85,26 @@
         showCopiedFeedback();
       }
     });
+  }
+
+  function initBrowserTip() {
+    var tip = document.getElementById('browser-tip');
+    var tipText = document.getElementById('browser-tip-text');
+    var tipClose = document.getElementById('browser-tip-close');
+    if (!tip) return;
+
+    var auth = window.BetterConnectAuth;
+    if (auth && !auth.isStorageAvailable() && tipText) {
+      tip.classList.add('is-warning');
+      tipText.textContent =
+        'Private/Incognito mode detected: open this QR link in your main Chrome or Safari browser so your keys persist across clues.';
+    }
+
+    if (tipClose) {
+      tipClose.addEventListener('click', function () {
+        tip.hidden = true;
+      });
+    }
   }
 
   /* ========================================================================
@@ -334,11 +167,9 @@
       }
     }
 
-    // Dual side cannons
     spawnBurst(width * 0.12, height * 0.72, -62, 42, 42, 9, 17);
     spawnBurst(width * 0.88, height * 0.72, -118, 42, 42, 9, 17);
 
-    // Top celebratory follow-up burst
     var topBurstTimer = window.setTimeout(function () {
       spawnBurst(width * 0.5, height * 0.18, 90, 150, 56, 4, 12);
     }, 280);
@@ -399,7 +230,7 @@
   }
 
   /* ========================================================================
-     Config Hydration & Passkey Gate Controller
+     Config Hydration & Device-Bound Passkey Gate Controller
      ======================================================================== */
 
   function hydrateConfig() {
@@ -438,8 +269,14 @@
           clueImg.alt = clueData.alt;
         }
       }
-      if (clueData.nextKey) {
-        setupCopyCard(clueData.nextKey);
+
+      initBrowserTip();
+
+      var auth = window.BetterConnectAuth;
+      if (auth && clueData.nextClueNumber) {
+        auth.generateClueKey(clueData.nextClueNumber).then(function (dynamicKey) {
+          setupCopyCard(dynamicKey);
+        });
       }
     }
 
@@ -536,11 +373,13 @@
 
     if (!modal || !dialog || !form || !input || !clueContent || !clueImg) return null;
 
+    var clueNumber = parseInt(document.body.getAttribute('data-clue'), 10);
     var assetBase = document.body.getAttribute('data-asset-base') || '.';
     var savedHtmlOverflow = '';
     var savedBodyOverflow = '';
     var modalOpened = false;
     var unlockedDone = false;
+    var isVerifying = false;
 
     function openModal(immediate) {
       if (modalOpened || unlockedDone) return;
@@ -613,43 +452,61 @@
       }
     });
 
-    form.addEventListener('submit', function (event) {
+    form.addEventListener('submit', async function (event) {
       event.preventDefault();
-      if (unlockedDone) return;
+      if (unlockedDone || isVerifying) return;
 
-      var norm = normalizeKey(input.value);
-      if (!norm) {
+      var raw = input.value ? input.value.trim() : '';
+      if (!raw) {
         triggerShakeError('Please enter the access key from Clue ' + clueCfg.prevClueNumber + '.');
         return;
       }
 
-      if (sha256Hex(norm) !== clueCfg.keyHash) {
-        triggerShakeError('Invalid passkey — check the key from Clue ' + clueCfg.prevClueNumber + '.');
+      var auth = window.BetterConnectAuth;
+      if (!auth) {
+        triggerShakeError('Authentication module unavailable. Please reload the page.');
         return;
       }
 
-      var unlocked;
+      isVerifying = true;
+      var valid = false;
       try {
-        unlocked = decryptPayload(clueCfg.payload, norm);
+        valid = await auth.verifyClueKey(clueNumber, raw);
       } catch (_) {
-        triggerShakeError('Unable to unlock clue. Please re-enter your passkey.');
+        valid = false;
+      }
+
+      if (!valid) {
+        isVerifying = false;
+        triggerShakeError(
+          'Invalid key — make sure this key is from Clue ' +
+            clueCfg.prevClueNumber +
+            ' scanned on the same phone and main browser (Chrome/Safari, not Incognito).'
+        );
         return;
       }
 
       unlockedDone = true;
+      isVerifying = false;
       if (errorEl) errorEl.textContent = '';
 
-      if (unlocked && unlocked.image) {
-        var resolvedSrc = assetBase + '/assets/clues/' + unlocked.image;
+      if (clueCfg.image) {
+        var resolvedSrc = assetBase + '/assets/clues/' + clueCfg.image;
         clueImg.src = resolvedSrc;
         if (lbImg) lbImg.src = resolvedSrc;
       }
-      if (unlocked && unlocked.alt) {
-        clueImg.alt = unlocked.alt;
-        if (lbImg) lbImg.alt = unlocked.alt;
+      if (clueCfg.alt) {
+        clueImg.alt = clueCfg.alt;
+        if (lbImg) lbImg.alt = clueCfg.alt;
       }
-      if (unlocked && unlocked.nextKey) {
-        setupCopyCard(unlocked.nextKey);
+
+      if (clueCfg.nextClueNumber) {
+        try {
+          var nextKey = await auth.generateClueKey(clueCfg.nextClueNumber);
+          setupCopyCard(nextKey);
+        } catch (_) {
+          // Non-fatal; key generation fallback already handled inside auth.js
+        }
       }
 
       modal.classList.remove('is-open');
@@ -1126,14 +983,6 @@
       if (tag === 'INPUT' || tag === 'CODE') return;
       event.preventDefault();
     });
-  }
-
-  if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {
-      normalizeKey: normalizeKey,
-      sha256Hex: sha256Hex,
-      decryptPayload: decryptPayload
-    };
   }
 
   if (typeof document !== 'undefined') {

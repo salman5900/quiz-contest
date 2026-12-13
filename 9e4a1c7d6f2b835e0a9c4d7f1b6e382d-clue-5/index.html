@@ -116,7 +116,7 @@
             id="passkey-input"
             class="passkey-input"
             type="text"
-            placeholder="Paste access key"
+            placeholder="XXXX-XXXX-XXXX-XXXX"
             autocomplete="off"
             autocapitalize="characters"
             spellcheck="false"
@@ -126,6 +126,7 @@
         </div>
         <p id="passkey-error" class="passkey-error" role="alert" aria-live="assertive"></p>
         <button class="passkey-submit" type="submit">Unlock Final Clue</button>
+        <p class="passkey-hint">Keys are bound to this phone — open all QR codes in Chrome or Safari (not Incognito).</p>
       </form>
     </div>
   </div>
@@ -149,6 +150,7 @@
   </div>
 
   <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/auth.js"></script>
   <script src="../assets/js/clue-page.js"></script>
 </body>
 </html>

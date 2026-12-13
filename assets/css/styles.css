@@ -377,7 +377,7 @@ html.js-anim.page-revealed .powered-by {
   width: auto;
   height: auto;
   max-width: min(82vw, 360px);
-  max-height: clamp(200px, 44dvh, 420px);
+  max-height: clamp(185px, 40dvh, 390px);
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
@@ -836,11 +836,59 @@ html.js-anim.page-revealed .powered-by {
 }
 
 .key-copy-btn:focus-visible,
+.browser-tip-close:focus-visible,
 .passkey-input:focus-visible,
 .passkey-paste-btn:focus-visible,
 .passkey-submit:focus-visible {
   outline: 2.5px solid var(--accent);
   outline-offset: 3px;
+}
+
+.browser-tip[hidden] {
+  display: none;
+}
+
+.browser-tip {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background-color: var(--accent-soft);
+  color: var(--ink-secondary);
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.browser-tip.is-warning {
+  background-color: rgba(201, 42, 42, 0.10);
+  color: #A61E1E;
+}
+
+.browser-tip-text {
+  margin: 0;
+  flex: 1 1 auto;
+}
+
+.browser-tip-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin: -2px -2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
 }
 
 /* Final Clue Celebration */
@@ -1109,6 +1157,15 @@ html.js-anim.page-revealed .powered-by {
 
 .passkey-submit:active {
   transform: scale(0.985);
+}
+
+.passkey-hint {
+  margin: 12px 0 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+  text-align: center;
 }
 
 /* ==========================================================================
