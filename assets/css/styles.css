@@ -24,11 +24,19 @@
 html {
   -webkit-text-size-adjust: 100%;
   background-color: var(--bg-ground);
+  height: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
 }
 
 body {
   margin: 0;
-  min-height: 100dvh;
+  height: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--ink-primary);
   background:
@@ -36,7 +44,9 @@ body {
     var(--bg-ground);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
 }
 
 .no-scrollbar {
@@ -211,47 +221,27 @@ html.js-anim .welcome-curtain.is-splitting {
    ========================================================================== */
 
 .clue-shell {
-  min-height: 100dvh;
+  height: 100dvh;
+  max-height: 100dvh;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   padding:
-    max(28px, env(safe-area-inset-top))
-    max(20px, env(safe-area-inset-right))
-    max(28px, env(safe-area-inset-bottom))
-    max(20px, env(safe-area-inset-left));
-}
-
-.brand-mark-top {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 20px;
-  padding: 6px 14px 6px 10px;
-  border-radius: var(--radius-pill);
-  background-color: rgba(255, 255, 255, 0.72);
-  border: 1px solid var(--border-hairline);
-}
-
-.brand-mark-logo {
-  display: block;
-  width: 26px;
-  height: auto;
-}
-
-.brand-mark-text {
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: var(--ink-primary);
+    max(14px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
 }
 
 .clue-card-wrap {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex: 0 1 auto;
+  min-height: 0;
   width: 100%;
 }
 
@@ -261,6 +251,8 @@ html.js-anim .welcome-curtain.is-splitting {
 
 .clue-content {
   width: 100%;
+  min-height: 0;
+  max-height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -277,11 +269,6 @@ html.js-anim .welcome-curtain.is-splitting {
   transition:
     opacity 520ms var(--ease-out-expo),
     transform 580ms var(--ease-out-expo);
-}
-
-html.js-anim .brand-mark-top {
-  opacity: 0;
-  transform: translate3d(0, 10px, 0);
 }
 
 html.js-anim .clue-card-wrap {
@@ -302,14 +289,6 @@ html.js-anim .brand-footer {
 html.js-anim .powered-by {
   opacity: 0;
   transform: translate3d(0, 8px, 0);
-}
-
-html.js-anim.page-revealed .brand-mark-top {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  transition:
-    opacity 480ms var(--ease-out-expo) 60ms,
-    transform 540ms var(--ease-out-expo) 60ms;
 }
 
 html.js-anim.page-revealed .clue-card-wrap {
@@ -353,7 +332,7 @@ html.js-anim.page-revealed .powered-by {
   justify-content: center;
   padding: 0;
   margin: 0;
-  max-width: min(84vw, 400px);
+  max-width: min(82vw, 360px);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-card);
   overflow: hidden;
@@ -397,8 +376,8 @@ html.js-anim.page-revealed .powered-by {
   display: block;
   width: auto;
   height: auto;
-  max-width: min(84vw, 400px);
-  max-height: 58dvh;
+  max-width: min(82vw, 360px);
+  max-height: clamp(200px, 44dvh, 420px);
   object-fit: contain;
   user-select: none;
   -webkit-user-drag: none;
@@ -482,11 +461,11 @@ html.js-anim.page-revealed .powered-by {
 
 .brand-footer {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin-top: 24px;
+  gap: 8px;
+  margin-top: clamp(10px, 1.8dvh, 16px);
   width: 100%;
   max-width: 420px;
 }
@@ -495,16 +474,17 @@ html.js-anim.page-revealed .powered-by {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 18px;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 13px;
   border-radius: var(--radius-pill);
   background-color: var(--surface);
   border: 1px solid var(--border-hairline);
   color: var(--ink-primary);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: -0.01em;
+  white-space: nowrap;
   text-decoration: none;
   box-shadow: 0 2px 8px rgba(20, 20, 20, 0.04);
   -webkit-tap-highlight-color: transparent;
@@ -512,6 +492,13 @@ html.js-anim.page-revealed .powered-by {
     transform 180ms var(--ease-out-expo),
     border-color 180ms ease,
     box-shadow 180ms ease;
+}
+
+@media (max-width: 350px) {
+  .brand-link {
+    padding: 7px 10px;
+    font-size: 0.75rem;
+  }
 }
 
 .brand-link:hover {
@@ -532,8 +519,8 @@ html.js-anim.page-revealed .powered-by {
 }
 
 .powered-by {
-  margin: 18px 0 0;
-  font-size: 0.75rem;
+  margin: clamp(8px, 1.4dvh, 14px) 0 0;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   color: rgba(20, 20, 20, 0.45);
@@ -758,10 +745,10 @@ html.js-anim.page-revealed .powered-by {
 
 .key-card {
   width: 100%;
-  max-width: min(86vw, 400px);
-  margin-top: 18px;
-  padding: 16px;
-  border-radius: 20px;
+  max-width: min(88vw, 380px);
+  margin-top: clamp(10px, 1.6dvh, 16px);
+  padding: 12px 14px;
+  border-radius: 18px;
   background-color: var(--surface);
   border: 1px solid var(--border-hairline);
   box-shadow: 0 12px 30px -16px rgba(20, 20, 20, 0.12);
@@ -772,7 +759,7 @@ html.js-anim.page-revealed .powered-by {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .key-card-label {
@@ -799,12 +786,12 @@ html.js-anim.page-revealed .powered-by {
 .key-code {
   display: block;
   width: 100%;
-  padding: 12px 14px;
+  padding: 9px 10px;
   border-radius: 12px;
   background-color: #F6F5F2;
   border: 1px dashed rgba(20, 20, 20, 0.16);
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
-  font-size: clamp(0.875rem, 3.6vw, 1rem);
+  font-size: clamp(0.8125rem, 3.4vw, 0.9375rem);
   font-weight: 700;
   letter-spacing: 0.06em;
   color: var(--ink-primary);
@@ -819,9 +806,9 @@ html.js-anim.page-revealed .powered-by {
   justify-content: center;
   gap: 8px;
   width: 100%;
-  min-height: 46px;
-  margin-top: 12px;
-  padding: 10px 16px;
+  min-height: 42px;
+  margin-top: 9px;
+  padding: 9px 16px;
   border: 0;
   border-radius: 12px;
   background-color: var(--ink-primary);
@@ -869,8 +856,8 @@ html.js-anim.page-revealed .powered-by {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 14px;
-  padding: 6px 14px;
+  margin-bottom: 10px;
+  padding: 5px 12px;
   border-radius: var(--radius-pill);
   background-color: var(--accent-soft);
   border: 1px solid rgba(254, 94, 1, 0.22);
@@ -889,9 +876,9 @@ html.js-anim.page-revealed .powered-by {
 
 .final-card {
   width: 100%;
-  max-width: min(86vw, 400px);
-  margin-top: 18px;
-  padding: 16px 18px;
+  max-width: min(88vw, 380px);
+  margin-top: clamp(10px, 1.6dvh, 16px);
+  padding: 12px 16px;
   border-radius: 20px;
   background-color: var(--surface);
   border: 1px solid rgba(254, 94, 1, 0.24);
@@ -1141,7 +1128,6 @@ html.js-anim.page-revealed .powered-by {
     display: none !important;
   }
 
-  html.js-anim .brand-mark-top,
   html.js-anim .clue-card-wrap,
   html.js-anim .key-card,
   html.js-anim .brand-footer,

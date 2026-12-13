@@ -1080,6 +1080,54 @@
     });
   }
 
+  /* ========================================================================
+     Viewport Scroll & Zoom Guards (Allow Zoom ONLY Inside Lightbox)
+     ======================================================================== */
+
+  function initViewportGuards() {
+    function isLightboxOpen() {
+      var lb = document.getElementById('lightbox');
+      return !!(lb && !lb.hidden);
+    }
+
+    function blockGesture(event) {
+      if (!isLightboxOpen()) {
+        event.preventDefault();
+      }
+    }
+
+    document.addEventListener('gesturestart', blockGesture, { passive: false });
+    document.addEventListener('gesturechange', blockGesture, { passive: false });
+    document.addEventListener('gestureend', blockGesture, { passive: false });
+
+    document.addEventListener(
+      'touchmove',
+      function (event) {
+        if (!isLightboxOpen()) {
+          event.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+
+    document.addEventListener(
+      'wheel',
+      function (event) {
+        if (!isLightboxOpen()) {
+          event.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+
+    document.addEventListener('dblclick', function (event) {
+      if (isLightboxOpen()) return;
+      var tag = event.target && event.target.tagName;
+      if (tag === 'INPUT' || tag === 'CODE') return;
+      event.preventDefault();
+    });
+  }
+
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
       normalizeKey: normalizeKey,
@@ -1089,6 +1137,7 @@
   }
 
   if (typeof document !== 'undefined') {
+    initViewportGuards();
     var activeClueCfg = hydrateConfig();
     var openPasskeyModal = initPasskeyGate(activeClueCfg);
     initWelcomeCurtain(openPasskeyModal);
